@@ -10,3 +10,7 @@ Welcome to the hard-ware wiki!
 
 https://www.macnica.co.jp/go/evaluation-board-fpga.html
 
+
+FPGAでできるものを見るならば、動画が一番
+
+https://www.bing.com/videos/riverview/relatedvideo?q=fpga%20youtube&mid=D775882F6F455E46114BD775882F6F455E46114B&ajaxhist=0
