@@ -170,4 +170,80 @@ END structure;
 - 宣言部に書くことで、VHDLはその部品を使えることを認識する
 - ポートリストは、元のエンティティと一致させる必要がある
 
+# architecture
+
+VHDL における **`architecture` 宣言**は、ハードウェア設計で必ず理解すべき重要な要素です。
+
+---
+
+## 1. `architecture` の役割
+
+* **「回路の中身（動作・構造）を記述する場所」**
+* `entity` で定義した **外部インターフェース（入出力ポート）** に対して、
+  **実際にどう動作するのか（回路構造・動作記述）** を与えます。
+
+👉 簡単にいうと：
+
+* `entity` …「部品の外形図」
+* `architecture` …「部品の中身（動作回路）」
+
+---
+
+## 2. 使う必要がある時
+
+* **VHDLで回路を定義するときは必ず必要**
+
+  * `entity` だけだと「入出力の形」しか決まらない
+  * `architecture` がないと「中身が空っぽの部品」になってしまう
+
+つまり、VHDLで動く回路を作るときは **必ず `architecture` を書く必要がある** ということです。
+
+---
+
+## 3. 書き方の基本構造
+
+```vhdl
+entity AND_GATE is
+  port (
+    A : in  std_logic;
+    B : in  std_logic;
+    Y : out std_logic
+  );
+end AND_GATE;
+
+architecture RTL of AND_GATE is
+begin
+  Y <= A and B;
+end RTL;
+```
+
+* `entity` → 入出力だけ定義（箱の外側）
+* `architecture` → 中身の動作を記述（箱の内側）
+
+---
+
+## 4. `architecture` の種類
+
+同じ `entity` に対して、複数の `architecture` を書くことができます。
+
+例）
+
+* **RTL記述**（`architecture RTL of ...`）
+  → 信号代入で論理を直接書く
+* **構造記述**（`architecture STRUCT of ...`）
+  → 下位モジュールをインスタンス化して接続する
+* **動作記述（behavioral）**
+  → if文やcase文、プロセスで動作を記述する
+
+これにより、**同じインターフェースで中身を差し替え可能**になります。
+
+---
+
+## ✅ まとめ
+
+* `architecture` は **回路の中身（動作や構造）を定義する宣言部**
+* VHDLでは **entityとセットで必ず必要**
+* 同じ `entity` に複数の `architecture` を持たせて、設計段階に応じて切り替えることも可能
+
+---
 
